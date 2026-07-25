@@ -16,7 +16,3 @@ test:
           tps: 10
       workload:
         module: workload/registerEHR.js
-
-monitors:
-  transaction:
-    - module: default

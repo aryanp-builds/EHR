@@ -1,0 +1,36 @@
+# Full load sweep (agenda methodology).
+#
+# Three independent variables:
+#   * transaction send rate  -> the rounds below (100 / 300 / 500 / 850 tps)
+#   * concurrent clients      -> test.workers.number (vary 10 / 50 / 100 per run)
+#   * block size              -> Fabric orderer BatchSize.MaxMessageCount
+#                                (5 / 10 / 15 / 20; set in configtx.yaml + re-up)
+#
+# Rate varies within a run; workers and block size vary ACROSS runs (see README).
+# Each round runs for a fixed duration so throughput/latency stabilise.
+test:
+  name: medledger-sweep
+  description: RegisterEHR load sweep vs send rate
+  workers:
+    number: 10          # concurrent clients: set 10 / 50 / 100 per run
+  rounds:
+    - label: rate-100
+      description: 100 tx/s
+      txDuration: 30
+      rateControl: { type: fixed-rate, opts: { tps: 100 } }
+      workload: { module: workload/registerEHR.js }
+    - label: rate-300
+      description: 300 tx/s
+      txDuration: 30
+      rateControl: { type: fixed-rate, opts: { tps: 300 } }
+      workload: { module: workload/registerEHR.js }
+    - label: rate-500
+      description: 500 tx/s
+      txDuration: 30
+      rateControl: { type: fixed-rate, opts: { tps: 500 } }
+      workload: { module: workload/registerEHR.js }
+    - label: rate-850
+      description: 850 tx/s
+      txDuration: 30
+      rateControl: { type: fixed-rate, opts: { tps: 850 } }
+      workload: { module: workload/registerEHR.js }

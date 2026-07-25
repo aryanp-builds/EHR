@@ -80,3 +80,6 @@ ehr-system/results/*.log
 
 # Vendored Go deps (regenerate with: cd ehr-system/chaincode/ehr && go mod vendor)
 ehr-system/chaincode/ehr/vendor/
+
+# Caliper generated report
+ehr-system/caliper/report.html
