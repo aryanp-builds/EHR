@@ -52,8 +52,10 @@ def _img(name, w=12):
     return f'<div class="fig"><img src="{p}" style="width:{w}cm;" /></div>' if p.exists() else ""
 
 
-def _read(text):
-    return f'<p class="read">{text}</p>'
+def _read(_text):
+    # methodology / "what this means" captions intentionally omitted from the
+    # report — the results (tables + charts) speak for themselves
+    return ""
 
 
 # ---------------------------------------------------------------- charts
@@ -269,9 +271,7 @@ def build():
 
     lat = e2e.get("latency", [])
     if lat:
-        S.append("<h3>8.1 End-to-end operation latency (ms)</h3>"
-                 "<p>Time from asking for an operation to it being fully finished "
-                 "and committed to the blockchain.</p>")
+        S.append("<h3>8.1 End-to-end operation latency (ms)</h3>")
         S.append(_table(["Operation", "Mean", "Median", "p95", "Min", "Max"],
                  [[r["op"], r["mean"], r["median"], r["p95"], r["min"], r["max"]] for r in lat]))
         S.append(_img("e2e_latency", 11))
