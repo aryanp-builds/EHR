@@ -177,8 +177,8 @@ def build():
         "IPFS, and only its address (a content hash called a CID) plus the access "
         "log go on the blockchain. The actual medical data is never on-chain.</p>")
 
-    # ---- 4. file structure ----
-    S.append("<h2>4. File structure</h2><pre>"
+    # ---- 4. file structure ---- (own page so the tree never splits)
+    S.append('<div class="pb"></div><h2>4. File structure</h2><pre>'
         "EHR/\n"
         "|- docs/                      documentation\n"
         "|- start-dev.sh               starts the whole app with one command\n"
