@@ -1,0 +1,22 @@
+# Minimal connectivity smoke test: 2 workers, 20 tx at 10 tps.
+# Validates that Caliper can reach the network + commit `ehr` transactions
+# before we run the full sweep.
+test:
+  name: medledger-smoke
+  description: Caliper -> ehr chaincode connectivity check
+  workers:
+    number: 2
+  rounds:
+    - label: register-smoke
+      description: RegisterEHR smoke
+      txNumber: 20
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 10
+      workload:
+        module: workload/registerEHR.js
+
+monitors:
+  transaction:
+    - module: default

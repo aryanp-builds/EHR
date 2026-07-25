@@ -1,0 +1,88 @@
+{
+  "environment": {
+    "Ledger": "Hyperledger Fabric (2 orgs, RAFT ordering)",
+    "MA-ABE backend": "OpenABE (real)",
+    "ABSA backend": "Hyperledger Ursa (real)",
+    "Off-chain storage": "IPFS / kubo (real)",
+    "API server": "Flask (single process)",
+    "Primitive backend (sec 4-8)": "pure-Python reference (py_ecc, BLS12-381)"
+  },
+  "latency": [
+    {
+      "op": "Authentication (login, JWT)",
+      "mean": "5.04",
+      "median": "4.06",
+      "p95": "11.18",
+      "min": "2.13",
+      "max": "11.18"
+    },
+    {
+      "op": "Record upload (encrypt to IPFS to on-chain)",
+      "mean": "2557.81",
+      "median": "2527.51",
+      "p95": "2817.89",
+      "min": "2359.69",
+      "max": "3002.66"
+    },
+    {
+      "op": "Access request (on-chain tx)",
+      "mean": "2488.51",
+      "median": "2454.10",
+      "p95": "3039.78",
+      "min": "2293.37",
+      "max": "3039.78"
+    },
+    {
+      "op": "Access grant (consent + on-chain tx)",
+      "mean": "4949.59",
+      "median": "4940.26",
+      "p95": "5554.75",
+      "min": "4598.29",
+      "max": "5554.75"
+    },
+    {
+      "op": "Secure storage read",
+      "mean": "11.28",
+      "median": "8.51",
+      "p95": "28.61",
+      "min": "3.84",
+      "max": "29.36"
+    },
+    {
+      "op": "Ledger / blockchain query",
+      "mean": "359.60",
+      "median": "330.92",
+      "p95": "570.98",
+      "min": "199.07",
+      "max": "570.98"
+    }
+  ],
+  "throughput": [
+    {
+      "workload": "Record uploads",
+      "ops_per_s": "0.4"
+    },
+    {
+      "workload": "Access-control decisions",
+      "ops_per_s": "0.1"
+    }
+  ],
+  "blockchain": [
+    {
+      "metric": "Ledger height (blocks)",
+      "value": "97"
+    },
+    {
+      "metric": "Consensus",
+      "value": "RAFT (Hyperledger Fabric)"
+    },
+    {
+      "metric": "Peers",
+      "value": "2"
+    },
+    {
+      "metric": "Status",
+      "value": "healthy"
+    }
+  ]
+}
