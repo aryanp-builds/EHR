@@ -1,0 +1,23 @@
+[project]
+name = "ehr-hybrid-blockchain-edge"
+version = "0.1.0"
+description = "Reference implementation of Guo et al., 'A Hybrid Blockchain-Edge Architecture for EHR Management with Attribute-Based Cryptographic Mechanisms' (IEEE TNSM 2023)"
+requires-python = ">=3.11"
+dependencies = [
+    "py_ecc",
+    "phe",
+    "click",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib"]
+web = ["flask"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["ehr*"]

@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * MedLedger design tokens — an original "enterprise healthcare" system.
+ * Calm teal primary, slate neutrals, generous radius, soft depth.
+ * Light + dark themes via the `.dark` class (next-themes).
+ */
+@layer base {
+  :root {
+    --background: 210 40% 99%;
+    --foreground: 222 34% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 34% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 34% 14%;
+
+    --primary: 176 68% 34%;          /* medical teal */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 34% 20%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 18% 47%;
+
+    --accent: 176 60% 94%;
+    --accent-foreground: 176 68% 24%;
+
+    --destructive: 349 78% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 92% 50%;
+    --warning-foreground: 30 45% 15%;
+
+    --border: 214 28% 90%;
+    --input: 214 28% 90%;
+    --ring: 176 68% 34%;
+
+    --radius: 0.85rem;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+
+  .dark {
+    --background: 222 40% 7%;
+    --foreground: 210 32% 92%;
+
+    --card: 222 34% 10%;
+    --card-foreground: 210 32% 92%;
+    --popover: 222 34% 10%;
+    --popover-foreground: 210 32% 92%;
+
+    --primary: 174 62% 46%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 28% 16%;
+    --secondary-foreground: 210 32% 92%;
+
+    --muted: 217 28% 15%;
+    --muted-foreground: 215 20% 62%;
+
+    --accent: 176 40% 18%;
+    --accent-foreground: 174 62% 70%;
+
+    --destructive: 349 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 52% 46%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 88% 56%;
+    --warning-foreground: 30 45% 12%;
+
+    --border: 217 25% 20%;
+    --input: 217 25% 20%;
+    --ring: 174 62% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer utilities {
+  /* subtle glass surface used on headers / floating cards */
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl backdrop-saturate-150;
+  }
+  .grid-bg {
+    background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
