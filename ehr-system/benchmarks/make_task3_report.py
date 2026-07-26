@@ -9,7 +9,7 @@ from docx.shared import Pt, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
-OUT = Path("/home/aryan/EHR/docs/TASK3-BROADCAST-VS-RINGLWE-REPORT.docx")
+OUT = Path("/home/aryan/EHR/docs/reports/TASK3-BROADCAST-VS-RINGLWE-REPORT.docx")
 
 
 def add_table(doc, headers, rows):

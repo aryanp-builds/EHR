@@ -17,7 +17,7 @@ from pathlib import Path
 from xhtml2pdf import pisa
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
-OUT = RESULTS / "MedLedger-Performance-Results.pdf"
+OUT = RESULTS.parent.parent / "docs" / "reports" / "MedLedger-Performance-Results.pdf"
 
 
 def _csv(name):

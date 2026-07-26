@@ -17,7 +17,7 @@ from xhtml2pdf import pisa
 
 ROOT = Path(__file__).resolve().parent.parent.parent      # ~/EHR
 RESULTS = ROOT / "ehr-system" / "results"
-OUT = RESULTS / "MedLedger-Report.pdf"
+OUT = ROOT / "docs" / "reports" / "MedLedger-Report.pdf"
 
 
 # ---------------------------------------------------------------- helpers
