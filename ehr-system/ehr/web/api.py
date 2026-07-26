@@ -42,7 +42,7 @@ ROLES: Dict[str, dict] = {
     "nurse": {"perms": [1, 1, 0, 0], "abe": ["Nurse", "Floor:3"]},
     "lab": {"perms": [1, 1, 0, 0], "abe": ["Doctor", "Floor:4"]},
     "patient": {"perms": [1, 0, 0, 0], "abe": []},
-    "admin": {"perms": [1, 1, 1, 1], "abe": ["Doctor", "Floor:4"]},
+    "admin": {"perms": [0, 0, 0, 0], "abe": []},   # oversight only: no data access, no decrypt keys
 }
 
 
@@ -252,14 +252,14 @@ class Store:
         return rec
 
     def records_for(self, u: User) -> List[Record]:
-        if u.role == "admin":
-            return list(self.records.values())
+        # admin is oversight-only and does not browse patient records
         if u.role == "patient":
             return [r for r in self.records.values() if r.patient_username == u.username]
         return [r for r in self.records.values() if u.username in r.granted]
 
     def can_view(self, u: User, r: Record) -> bool:
-        return (u.role == "admin" or r.patient_username == u.username
+        # admin cannot read record content; only the owner or a granted user can
+        return (r.patient_username == u.username
                 or u.username in r.granted)
 
     # --- seed demo accounts + sample records so the flow works out of the box
@@ -656,8 +656,9 @@ def _diag_json(d: Diagnosis) -> dict:
 
 
 def _can_diagnose(u: Optional[User], rec: Optional[Record]) -> bool:
-    return bool(u and rec and u.role in ("doctor", "nurse", "lab", "admin")
-                and (u.role == "admin" or u.username in rec.granted))
+    # admin cannot add diagnoses; only a granted clinician can
+    return bool(u and rec and u.role in ("doctor", "nurse", "lab")
+                and u.username in rec.granted)
 
 
 @app.post("/records/<rid>/analyze")
