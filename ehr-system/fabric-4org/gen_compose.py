@@ -46,6 +46,7 @@ def peer_service(org, idx, port, ops):
     volumes:
       - {BASE}/{msp}/peers/{name}/msp:/etc/hyperledger/fabric/msp
       - {BASE}/{msp}/peers/{name}/tls:/etc/hyperledger/fabric/tls
+      - ledger_p{idx}_o{org}:/var/hyperledger/production
     ports:
       - "{port}:{port}"
       - "{ops}:{ops}"
@@ -78,6 +79,7 @@ orderer = f"""
     volumes:
       - {BASE}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp:/var/hyperledger/orderer/msp
       - {BASE}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls:/var/hyperledger/orderer/tls
+      - ledger_orderer:/var/hyperledger/production/orderer
     ports:
       - "7050:7050"
       - "7053:7053"
@@ -86,9 +88,15 @@ orderer = f"""
     command: orderer"""
 
 svcs = orderer + "".join(peer_service(*p) for p in PEERS)
+# named volumes so the ledger survives container recreation
+vol_names = ["ledger_orderer"] + [f"ledger_p{idx}_o{org}" for (org, idx, _p, _o) in PEERS]
+vols = "\n".join(f"  {v}:" for v in vol_names)
 compose = f"""networks:
   fabric_4org:
     name: fabric_4org
+
+volumes:
+{vols}
 
 services:{svcs}
 """

@@ -2,7 +2,14 @@
 # Deploy the ehr chaincode (CCAAS) across all 4 orgs on the 4-org network.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-SEQ="${1:-2}"          # sequence (seq 1 was consumed by the failed attempt)
+SEQ="${1:-1}"          # chaincode definition sequence
+
+# build the ehrcc binary + CCAAS image if missing (self-sufficient on a fresh machine)
+if ! docker image inspect ehr_ccaas_image:latest >/dev/null 2>&1; then
+  echo "=== building ehrcc binary + CCAAS image ==="
+  ( cd "$HERE/../chaincode/ehr" && CGO_ENABLED=0 go build -mod=vendor -o ehrcc . \
+      && docker build -t ehr_ccaas_image:latest . )
+fi
 TOOLS="hyperledger/fabric-tools:2.5.9"
 RUN="docker run --rm --network fabric_4org -v $HERE:/work -e FABRIC_CFG_PATH=/etc/hyperledger/fabric -e CORE_PEER_TLS_ENABLED=true $TOOLS bash -c"
 

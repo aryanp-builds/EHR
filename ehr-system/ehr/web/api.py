@@ -144,7 +144,7 @@ class Store:
         # local hash-chained ledger (default) or the REAL Hyperledger Fabric
         # network (exact paper stack).  For the Fabric demo run the API with:
         #   LEDGER_BACKEND=fabric ABSA_BACKEND=ursa \
-        #     source scripts/fabric_env.sh org1 && python -m ehr.web.api
+        #     source scripts/fabric_env_4org.sh org1 && python -m ehr.web.api
         backend = os.environ.get("LEDGER_BACKEND", "local")
         absa_backend = os.environ.get("ABSA_BACKEND", "python")
         abe_backend = os.environ.get("ABE_BACKEND", "python")
