@@ -15,7 +15,7 @@ PROJ_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 # source the Fabric peer env so `peer channel getinfo` / `peer chaincode query`
 # work; harmless if Fabric isn't configured (the board just shows '?').
-source "$PROJ_DIR/scripts/fabric_env.sh" org1 >/dev/null 2>&1 || true
+source "$PROJ_DIR/scripts/fabric_env_4org.sh" >/dev/null 2>&1 || true
 
 PY="$PROJ_DIR/.venv/bin/python"
 [[ -x "$PY" ]] || PY=python3

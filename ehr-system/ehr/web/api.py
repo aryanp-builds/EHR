@@ -771,7 +771,7 @@ def bc_health():
     fabric = store.backend == "fabric"
     height = ledger.height() if hasattr(ledger, "height") else len(ledger.chain)
     return jsonify({"status": "healthy" if ledger.verify_chain() else "degraded",
-                    "peers": 2 if fabric else 3, "blockHeight": height,
+                    "peers": 8 if fabric else 3, "blockHeight": height,
                     "chaincode": "ehr",
                     "consensus": "RAFT (Hyperledger Fabric)" if fabric else "RAFT (local)"})
 

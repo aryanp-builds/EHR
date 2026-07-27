@@ -19,7 +19,7 @@ MODE="${1:-local}"
 if [[ "$MODE" == "--fabric" || "$MODE" == "--full" ]]; then
   echo "[*] Sourcing Fabric peer env (org1) + selecting the real Fabric backend"
   # shellcheck disable=SC1091
-  source "$ROOT/ehr-system/scripts/fabric_env.sh" org1
+  source "$ROOT/ehr-system/scripts/fabric_env_4org.sh"
   ABE=python
   if [[ "$MODE" == "--full" ]]; then
     # exact paper stack: also use the real OpenABE MA-ABE backend
