@@ -126,6 +126,11 @@ class OpenABE_CPABE:
 
     # --- Phase 2: Key Generation ------------------------------------------
     def keygen(self, gid: str, attributes: Sequence[str]) -> OpenABEUserKey:
+        # A user with no ABE attributes (e.g. the minimal admin role) gets a
+        # valid key that decrypts nothing. OpenABE rejects an empty attribute
+        # list ("Invalid function input"), so short-circuit instead of shelling.
+        if not list(attributes):
+            return OpenABEUserKey(gid=gid, attributes=[], key_bytes=b"")
         keyname = f"user_{abs(hash(gid)) % 10**8}"
         r = self._run("oabe_keygen", "-s", "CP", "-p", self.prefix,
                       "-i", to_openabe_attrlist(attributes), "-o", keyname)

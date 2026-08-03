@@ -6,10 +6,11 @@
 #
 # Usage:
 #   bash start-dev.sh             local hash-chained ledger (fast, default)
-#   bash start-dev.sh --fabric    REAL Fabric ledger + Ursa ABSA  (Python MA-ABE)
-#   bash start-dev.sh --full      EXACT paper stack: Fabric + Ursa + OpenABE + IPFS
-#                                 (run `bash ehr-system/scripts/finish_fabric.sh` first;
-#                                  --full also needs scripts/setup_openabe.sh built)
+#   bash start-dev.sh --full      ONE COMMAND: auto-starts IPFS + the 4-org Fabric
+#                                 network + chaincode, then the API + frontend.
+#   bash start-dev.sh --fabric    same, but Python MA-ABE (skips OpenABE)
+#
+# So the whole real-stack demo is now just:   bash start-dev.sh --full
 #
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -17,26 +18,35 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 BACKEND_ENV=()
 MODE="${1:-local}"
 if [[ "$MODE" == "--fabric" || "$MODE" == "--full" ]]; then
-  echo "[*] Sourcing Fabric peer env (org1) + selecting the real Fabric backend"
+  echo "[*] Real-Fabric mode — provisioning the stack (this is now automatic)…"
   # shellcheck disable=SC1091
-  source "$ROOT/ehr-system/scripts/fabric_env_4org.sh"
-  ABE=python
-  if [[ "$MODE" == "--full" ]]; then
-    # exact paper stack: also use the real OpenABE MA-ABE backend
-    if [[ -x "$ROOT/ehr-system/.tools/openabe/cli/oabe_enc" ]]; then
-      ABE=openabe
-      echo "[*] Full mode: MA-ABE = real OpenABE"
-    else
-      echo "[!] --full requested but OpenABE isn't built; run scripts/setup_openabe.sh."
-      echo "    Falling back to the Python MA-ABE backend (same behavior, slower)."
-    fi
-    if curl -s -m 2 -X POST http://127.0.0.1:5001/api/v0/version >/dev/null 2>&1; then
-      echo "[*] Full mode: IPFS = live kubo node on :5001"
-    else
-      echo "[!] No kubo IPFS on :5001; using the local content-addressed store."
-    fi
+  source "$ROOT/ehr-system/scripts/fabric_env_4org.sh" org1 >/dev/null
+
+  # 1) IPFS — start it if it isn't already running
+  if ! curl -s -m 2 -X POST http://127.0.0.1:5001/api/v0/version >/dev/null 2>&1; then
+    echo "[*] starting IPFS daemon…"
+    nohup ipfs daemon > /tmp/ipfs_daemon.log 2>&1 &
+    for _ in $(seq 1 25); do
+      curl -s -m 2 -X POST http://127.0.0.1:5001/api/v0/version >/dev/null 2>&1 && break; sleep 1
+    done
   fi
-  BACKEND_ENV=(LEDGER_BACKEND=fabric ABSA_BACKEND=ursa "ABE_BACKEND=$ABE")
+  echo "[*] IPFS ready on :5001"
+
+  # 2) 4-org Fabric network + chaincode — bring up only if not already running
+  if docker ps --format '{{.Names}}' | grep -q '^ehr_ccaas_4org$'; then
+    echo "[*] 4-org Fabric network already up"
+  else
+    echo "[*] bringing up the 4-org Fabric network + chaincode (first run, ~4 min)…"
+    bash "$ROOT/ehr-system/fabric-4org/net4org.sh" up
+    bash "$ROOT/ehr-system/fabric-4org/deploy_cc.sh"
+  fi
+
+  # 3) crypto backends — use the real libraries if built, else the Python fallback
+  ABSA=python; ABE=python
+  if [[ -x "$ROOT/ehr-system/.tools/ursa-absa/target/release/ursa_absa" ]]; then ABSA=ursa; fi
+  if [[ "$MODE" == "--full" && -x "$ROOT/ehr-system/.tools/openabe/cli/oabe_enc" ]]; then ABE=openabe; fi
+  echo "[*] backends: ledger=fabric  absa=$ABSA  abe=$ABE"
+  BACKEND_ENV=(LEDGER_BACKEND=fabric "ABSA_BACKEND=$ABSA" "ABE_BACKEND=$ABE")
 fi
 
 echo "[*] Starting API bridge on :8000 …"

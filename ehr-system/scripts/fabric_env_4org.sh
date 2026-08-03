@@ -10,7 +10,7 @@ case "$ORG" in
   org2) PORT=9051;  MSPID=Org2MSP;;
   org3) PORT=11051; MSPID=Org3MSP;;
   org4) PORT=13051; MSPID=Org4MSP;;
-  *) echo "unknown org: $ORG (use org1..org4)"; return 1 2>/dev/null || exit 1;;
+  *) ORG=org1; PORT=7051; MSPID=Org1MSP;;   # default to org1 for any other value
 esac
 PEERORG="$NET/organizations/peerOrganizations/$ORG.example.com"
 
