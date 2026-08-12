@@ -83,3 +83,7 @@ ehr-system/chaincode/ehr/vendor/
 
 # Caliper generated report
 ehr-system/caliper/report.html
+
+# regenerated benchmark charts + data
+ehr-system/results/figs/
+ehr-system/results/*.json

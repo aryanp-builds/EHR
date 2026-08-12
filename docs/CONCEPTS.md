@@ -147,8 +147,8 @@ broadcast encryption's *economies of scale* under load.
 Workflow: `python -m ehr.app.workflow broadcast`.
 
 **Watch when running.** The BGW benchmark shows the **header is 384 B for 1…64
-recipients** — flat. This is the property Task 3 (vs Ring-LWE) and Task 5
-(ABE-only vs BGW) will quantify.
+recipients** — flat. This is the property that makes BGW efficient for
+one-to-many (care-team) key sharing.
 
 ---
 

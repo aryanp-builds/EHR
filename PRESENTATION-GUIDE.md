@@ -33,7 +33,7 @@ python -m ehr.app.workflow broadcast     # BGW broadcast to a care-team
 |---|---|
 | Functional test report | `docs/reports/LEDGER-TEST-REPORT.docx` |
 | Performance test report (IEEE-style) | `docs/reports/LEDGER-PERFORMANCE-TEST-REPORT.docx` |
-| Broadcast vs Ring-LWE comparison report | `docs/reports/TASK3-BROADCAST-VS-RINGLWE-REPORT.docx` |
+| Crypto performance evaluation (all methods, graphs) | `docs/reports/CRYPTO-PERFORMANCE.pdf` (run `bash crypto-perf.sh`) |
 | Whole-project report (short, with charts) | `docs/reports/MedLedger-Report.pdf` |
 | Performance results only (tables + charts) | `docs/reports/MedLedger-Performance-Results.pdf` |
 | Full documentation (legacy, 23 pages) | `docs/reports/MedLedger-Documentation.pdf` |
@@ -56,7 +56,7 @@ python -m benchmarks.make_task3_report      # TASK3 comparison report
 | Anonymous signatures (ABSA) | `ehr-system/ehr/absa/` | `python -m benchmarks.bench absa` |
 | Homomorphic encryption (Paillier) | `ehr-system/ehr/paillier/he.py` | `python -m benchmarks.bench paillier` |
 | Broadcast encryption (BGW) | `ehr-system/ehr/broadcast/bgw.py` | `python -m ehr.app.workflow broadcast` |
-| Post-quantum (Ring-LWE) | `ehr-system/ehr/lattice/ringlwe.py` | `python -m benchmarks.broadcast_vs_ringlwe` |
+| All crypto performance tests (one report) | `ehr-system/benchmarks/perf_eval.py` | `bash crypto-perf.sh` |
 | Which encryption is used & why | `docs/ENCRYPTION.md` | open |
 | Concepts explained simply | `docs/CONCEPTS.md` | open |
 
@@ -114,7 +114,7 @@ python -m benchmarks.make_task3_report      # TASK3 comparison report
 
 | If sir asks for… | Location |
 |---|---|
-| Broadcast vs Ring-LWE (done) | `docs/BROADCAST-VS-RINGLWE.md` + `docs/reports/TASK3-...docx` + `ehr-system/benchmarks/broadcast_vs_ringlwe.py` |
+| Crypto performance of all methods | `bash crypto-perf.sh` -> `docs/reports/CRYPTO-PERFORMANCE.pdf` |
 | MedRec / MeDShare / MedChain baselines (planned) | plan in chat; will live in `ehr-system/baselines/` |
 
 ---
@@ -140,7 +140,7 @@ python -m benchmarks.make_task3_report      # TASK3 comparison report
 │   ├── reports/               ← ALL reports (.docx / .pdf)
 │   └── *.md                   ← technical docs & guides
 ├── ehr-system/                ← BACKEND
-│   ├── ehr/{abe,absa,paillier,broadcast,lattice}/   ← cryptography
+│   ├── ehr/{abe,absa,paillier,broadcast}/   ← cryptography
 │   ├── ehr/storage/ipfs.py    ← IPFS
 │   ├── ehr/fabric/            ← blockchain driver
 │   ├── chaincode/ehr/ehr.go   ← smart contract
